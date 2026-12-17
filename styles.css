@@ -1,0 +1,83 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #142e40;
+  --accent: #00685e;
+  --line: #d6e2e3;
+}
+body {
+  margin: 0;
+  background: #f6f9f9;
+  color: #40596a;
+  font: 1rem/1.65 system-ui, sans-serif;
+}
+.wrap { width: min(1080px, 90%); margin: auto }
+a { color: var(--accent); text-underline-offset: .25em }
+a:hover { text-decoration: underline }
+:focus-visible { outline: 3px solid #ba591b; outline-offset: 4px }
+.skip { position: absolute; top: -5rem; padding: .5rem; background: white }
+.skip:focus { top: 0 }
+header { background: white; border-bottom: 1px solid var(--line) }
+.bar, .brand, nav, footer, .status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bar { padding: 1.2rem 0; gap: .9rem }
+.brand, nav a, .cards a { text-decoration: none; color: inherit }
+.brand { color: var(--ink); font-size: 1.28rem; letter-spacing: -.04em; font-weight: 750; gap: .6rem }
+.brand span {
+  width: 34px;
+  height: 31px;
+  border-radius: 12px 12px 12px 2px;
+  background: radial-gradient(circle, white 2px, transparent 3px) center / 11px 100% repeat-x var(--accent);
+}
+nav { gap: 2rem; font-size: .93rem; font-weight: 550 }
+[aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: .5rem }
+.hero { padding: clamp(2rem, 5vw, 4rem) 0 2.5rem }
+.status, .cards span, .layout nav strong {
+  font-size: .76rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--accent);
+  font-weight: 700;
+}
+.status { justify-content: flex-start; flex-wrap: wrap; gap: .8rem }
+.status b { background: #fff2d8; color: #754610; border-radius: 6px }
+.status b { padding: .2rem .6rem; letter-spacing: .04em }
+h1, h2, strong { color: var(--ink); line-height: 1.2 }
+h1 { font-size: clamp(2.35rem, 6vw, 4.4rem); letter-spacing: -.055em; margin: .26em 0 }
+h2 { font-size: 1.45rem; margin: 0; letter-spacing: -.025em }
+.hero p { max-width: 650px; font-size: 1.16rem; margin: 0 }
+.panel, .cards a {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 16px;
+}
+.panel { background: #123348; color: #e4eff3 }
+.panel h2 { color: white }
+dl { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; margin-bottom: 0 }
+dt { color: #87e6ce; font-weight: 650 }
+dd { margin: 0 }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem }
+.cards a { background: white; border: 1px solid var(--line); font-size: .94rem }
+.cards a:hover { border-color: var(--accent) }
+.cards i { float: right; font: 1.6rem/1 system-ui }
+.cards strong { display: block; margin: 1.5rem 0 .4rem; font-size: 1.24rem }
+.layout { display: grid; grid-template-columns: 26% 1fr; gap: 5%; border-top: 1px solid var(--line) }
+.layout nav { flex-direction: column; align-items: start; gap: .7rem; align-self: start; padding-top: 2rem }
+article section { padding: 2rem 0 }
+section + section { border-top: 1px solid var(--line) }
+article p { margin: .8rem 0 0 }
+footer.wrap { margin-top: 3rem; padding: 1.5rem 0; border-top: 1px solid var(--line); font-size: .86rem; flex-wrap: wrap; gap: .6rem }
+@media (max-width: 760px) {
+  .bar { flex-direction: column }
+  .bar nav { width: 100%; gap: .4rem; flex-wrap: wrap; font-size: .86rem }
+  .cards, dl { grid-template-columns: 1fr }
+  .layout { display: block }
+  dt { margin-bottom: -.7rem }
+}
+
+a { overflow-wrap: anywhere }
+.layout > *, footer span { min-width: 0 }
+article li + li { margin-top: .6rem }
+article ul { padding-left: 1.4rem }
+section { scroll-margin-top: 1rem }
